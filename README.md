@@ -35,6 +35,15 @@ Make sure to install the dependencies:
 npm install
 ```
 
+## Environment variables (Supabase)
+
+Create a `.env` file in the project root (it is ignored by git) and set:
+
+```bash
+SUPABASE_URL="https://<your-project-ref>.supabase.co"
+SUPABASE_KEY="sb_publishable_<your_key>"
+```
+
 ## Development Server
 
 Start the development server on `http://localhost:3000`:
