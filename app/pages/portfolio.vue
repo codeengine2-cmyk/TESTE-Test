@@ -6,6 +6,7 @@ import PortfolioColumnFilters from '~/components/portfolio/PortfolioColumnFilter
 import PortfolioControls from '~/components/portfolio/PortfolioControls.vue'
 import PortfolioAssetLiabilityForm from '~/components/portfolio/AssetLiabilityForm.vue'
 import PortfolioAssetLiabilityList from '~/components/portfolio/AssetLiabilityList.vue'
+import PortfolioPerformanceChart from '~/components/portfolio/PortfolioPerformanceChart.vue'
 import { useUserProfileStore } from '~/stores/userProfile'
 import { usePortfolioStore } from '~/stores/portfolio'
 import { usePortfolioExport } from '~/composables/portfolio/usePortfolioExport'
@@ -33,6 +34,22 @@ const isFiltersOpen = ref(false)
 const isAddAssetModalOpen = ref(false)
 const isEditBalanceModalOpen = ref(false)
 const refreshKey = ref(0)
+
+type TopLayoutMode = 'grafico_resumo' | 'grafico_balanco' | 'resumo' | 'balanco'
+const topLayoutMode = ref<TopLayoutMode>('grafico_resumo')
+
+const topLayoutItems = [
+  [
+    { label: 'Mostrar apenas Resumo', onSelect: () => { topLayoutMode.value = 'resumo' } },
+    { label: 'Mostrar apenas Balanço', onSelect: () => { topLayoutMode.value = 'balanco' } },
+    { label: 'Mostrar gráfico + Resumo', onSelect: () => { topLayoutMode.value = 'grafico_resumo' } },
+    { label: 'Mostrar gráfico + Balanço', onSelect: () => { topLayoutMode.value = 'grafico_balanco' } }
+  ]
+]
+
+const showChart = computed(() => topLayoutMode.value === 'grafico_resumo' || topLayoutMode.value === 'grafico_balanco')
+const showSummary = computed(() => topLayoutMode.value === 'grafico_resumo' || topLayoutMode.value === 'resumo')
+const showBalance = computed(() => topLayoutMode.value === 'grafico_balanco' || topLayoutMode.value === 'balanco')
 
 // Referência para a  tabela
 const portfolioTable = ref()
@@ -100,8 +117,26 @@ const handleAssetSuccess = () => {
       @export="handleExport"
     />
 
+    <div class="flex justify-end mb-3">
+      <UDropdownMenu
+        :items="topLayoutItems"
+        :content="{ align: 'end' }"
+      >
+        <UButton
+          label="Personalizar"
+          color="neutral"
+          variant="outline"
+          size="sm"
+        />
+      </UDropdownMenu>
+    </div>
+
+    <PortfolioPerformanceChart v-if="showChart" />
+
     <PortfolioOverview
       :refresh-key="refreshKey"
+      :show-summary="showSummary"
+      :show-balance="showBalance"
       @add-item="isAddAssetModalOpen = true"
       @edit-balance="isEditBalanceModalOpen = true"
     />
