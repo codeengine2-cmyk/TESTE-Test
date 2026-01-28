@@ -1,0 +1,4 @@
+# This folder contains server-side utility functions
+# Files to be created:
+# - couponCalculations.ts
+# - commissionCalculations.ts

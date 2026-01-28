@@ -1,0 +1,5 @@
+# This folder contains server-side calculation API endpoints
+# Files to be created:
+# - commissions.post.ts
+# - accrued-interest.post.ts
+# - portfolio.post.ts
